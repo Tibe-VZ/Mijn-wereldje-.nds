@@ -1,23 +1,9 @@
-name: Build NDS
-on:
-  workflow_dispatch:
-  push:
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    container: devkitpro/devkitarm
-    steps:
-      - uses: actions/checkout@v4
-      - name: Bouwen
-        run: |
-          dkp-pacman -Sy --noconfirm nds-examples
-          T=$(dirname "$(find /opt/devkitpro/examples/nds/templates -name Makefile | grep -i arm9 | head -n 1)")
-          mkdir proj
-          cp -r "$T"/. proj/
-          rm -rf proj/source/*
-          cp main.c proj/source/main.c
-          cd proj && make
-      - uses: actions/upload-artifact@v4
-        with:
-          name: mijn-wereldje
-          path: proj/*.nds
+#include <nds.h>
+#include <stdio.h>
+
+int main(void) {
+    consoleDemoInit();
+    iprintf("\n\n  Hallo DS!");
+    while (1) swiWaitForVBlank();
+    return 0;
+}
