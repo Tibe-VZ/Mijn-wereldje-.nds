@@ -12,12 +12,17 @@ jobs:
         run: |
           dkp-pacman -Sy --noconfirm nds-examples
           T=$(dirname "$(find /opt/devkitpro/examples/nds/templates -name Makefile | grep -i arm9 | head -n 1)")
+          echo "Template: $T"
           mkdir proj
           cp -r "$T"/. proj/
           rm -rf proj/source/*
           cp main.c proj/source/main.c
           cd proj && make
+          cd ..
+          mkdir out
+          find . -name "*.nds" -not -path "./out/*" -exec cp {} out/ \;
+          ls -la out
       - uses: actions/upload-artifact@v4
         with:
           name: mijn-wereldje
-          path: proj/*.nds
+          path: out/*.nds
